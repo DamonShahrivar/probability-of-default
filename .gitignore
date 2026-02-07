@@ -1,0 +1,40 @@
+# Bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE and editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Jupyter checkpoints (keep notebooks and output dirs; ignore checkpoints only)
+**/.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local / env files (secrets)
+.env
+.env.local
+*.local
+
+# uv
+.uv/
+
+# Do NOT ignore: artifacts/, plots/, data/ — kept for reviewers to test endpoint and workflow
