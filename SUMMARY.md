@@ -17,7 +17,7 @@
 
 **Why YDF (Yggdrasil Decision Forests)?** YDF is developed by Google Research and brings several advantages out of the box:
 
-- **Hyperparameter templates:** Pre-configured sets of hyperparameters (e.g. `better_default@1`, `benchmark_rank1@1`) that are regularly updated with best-practice values from YDF benchmarks; these often outperform static defaults without extra tuning.
+- **Hyperparameter templates:** Pre-configured sets of hyperparameters (e.g. `better_defaultv1`, `benchmark_rank1v1`) that are regularly updated with best-practice values from YDF benchmarks; these often outperform static defaults without extra tuning.
 - **Extensive preprocessing and data support:** Native handling of numerical and categorical features via a dataspec; automatic inference of column semantics from Pandas (e.g. integers → numerical, strings → categorical); built-in handling of missing values (e.g. global/local imputation) and optional manual overrides, so minimal custom preprocessing is needed for the model itself.
 - **Built-in tuner with conditional logic:** `RandomSearchTuner` supports conditional hyperparameter search spaces (e.g. when `growing_strategy=LOCAL` the tuner can optimize `max_depth`, while when `growing_strategy=BEST_FIRST_GLOBAL` it optimizes `max_num_nodes`), so only valid parameter combinations are tried; optional `automatic_search_space=True` lets the library define the search space for quick, good results.
 
@@ -45,6 +45,11 @@
 **Validation strategy:** Single time-based train/test split (no cross-validation). The split is transparent and documented in code and notebook; test set is strictly later in time so evaluation is not inflated by leakage.
 
 **Reproducibility:** All steps are driven by the same preprocessing and split logic; dependencies and commands are in `pyproject.toml` and `README.md` (uv).
+
+**Limitations:**  
+- **Model performance:** The dataset is highly imbalanced (~5–6% default rate). Class imbalance was not addressed (e.g. no class weights, resampling, or threshold tuning), and the current model effectively predicts the majority class (no default) for almost all loans—as shown in the evaluation report confusion matrix (very few predicted positives, poor F1 and PR-AUC). This deliverable focused on repository structure, pipeline, API, and documentation rather than optimizing predictive performance; the model should be treated as a placeholder for underwriting workflows until retrained with imbalance handling and/or better tuning.  
+- **Validation:** Single time-based split (no cross-validation); performance is conditional on the test period.  
+- **API:** Input schema must match the training data (see `PROJECT_DATA_DICTIONARY.md`).
 
 ---
 
